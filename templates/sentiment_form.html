@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block body %}
+
+<style>
+    .full-center {
+        min-height: 90vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    #preview-img {
+        display: none;
+        max-width: 300px;
+        margin: 15px auto;
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    }
+</style>
+
+<div class="container full-center">
+    <div class="col-md-6">
+
+        <div class="card shadow-lg p-4 rounded-4">
+
+            <h3 class="text-center mb-3 text-primary">Image Sentiment Analysis</h3>
+            <p class="text-center text-muted">Upload an image to detect Positive or Negative sentiment</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <label class="form-label fw-bold">Upload Image</label>
+                <input type="file" name="image" id="imgInput" required class="form-control mb-3" accept="image/*">
+
+                <img id="preview-img" class="d-block mx-auto" />
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary px-5 py-2 fw-bold">Predict Sentiment</button>
+                </div>
+            </form>
+
+            {% if result_message %}
+            <div class="alert mt-4 text-center 
+                {% if result == 'Positive' %}alert-success{% else %}alert-danger{% endif %}">
+                
+                <h5>{{ result_message|safe }}</h5>
+                
+                {% if confidence %}
+                <hr>
+                <strong>Confidence:</strong> {{ confidence }}%
+                {% endif %}
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Image Preview
+    document.getElementById("imgInput").addEventListener("change", function(event) {
+        const file = event.target.files[0];
+        const preview = document.getElementById("preview-img");
+
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        }
+    });
+</script>
+
+{% endblock body %}

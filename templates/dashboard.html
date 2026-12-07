@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="container my-5">
+    <div class="row justify-content-center mb-4">
+        <div class="col-lg-8 text-center">
+            <h2 class="text-primary">AI Tools Dashboard</h2>
+            <p class="text-muted">Choose a tool to begin analysis.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-5">
+
+        <!-- Fake Profile Detection Card -->
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4 p-4 mb-4">
+                <div class="text-center">
+                    <h4 class="text-dark">Fake Profile Detection</h4>
+                    <p class="text-muted">Analyze social media profiles and detect fake accounts using AI.</p>
+                    <a href="{% url 'predict_profile' %}" class="btn btn-primary px-4 py-2 mt-2">
+                        Go to Fake Detector
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sentiment Analysis Card -->
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4 p-4 mb-4">
+                <div class="text-center">
+                    <h4 class="text-dark">Sentiment Analysis</h4>
+                    <p class="text-muted">Enter text and check whether it is positive, negative, or neutral.</p>
+                    <a href="{% url 'sentiment_predict' %}" class="btn btn-success px-4 py-2 mt-2">
+                        Go to Sentiment Tool
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sentiment Analysis by Text (New Card) -->
+        <div class="col-md-5">
+            <div class="card shadow-lg border-0 rounded-4 p-4 mb-4">
+                <div class="text-center">
+                    <h4 class="text-dark">Sentiment Analysis by Text</h4>
+                    <p class="text-muted">Provide raw text and get deep sentiment classification.</p>
+                    <a href="{% url 'sentiment_text_tool' %}" class="btn btn-warning px-4 py-2 mt-2">
+                        Try Text Sentiment
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock body %}

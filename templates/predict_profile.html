@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="text-center mb-4">
+                <h2 class="text-primary">Fake Profile Detection Dashboard</h2>
+                <p class="text-muted">Enter profile details or upload dataset to load random profile</p>
+            </div>
+
+            <!-- Upload CSV Section -->
+            <div class="card shadow mb-4">
+                <div class="card-body">
+                    <form action="{% url 'predict_profile' %}" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-8">
+                                <input type="file" name="csv_file" class="form-control" accept=".csv" required>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" name="action" value="load_random" 
+                                        class="btn btn-outline-primary w-100">
+                                    📂 Upload CSV & Load Random Profile
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Main Prediction Form -->
+            <div class="card shadow-lg rounded-4 p-4">
+                <form action="{% url 'predict_profile' %}" method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Username</label>
+                            <input type="text" name="username" class="form-control" 
+                                   value="{{ form_data.username|default:'' }}" required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Bio Length</label>
+                            <input type="number" name="bio_length" class="form-control" 
+                                   value="{{ form_data.bio_length|default:'' }}" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Num Followers</label>
+                            <input type="number" name="num_followers" class="form-control" 
+                                   value="{{ form_data.num_followers|default:'' }}" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Num Following</label>
+                            <input type="number" name="num_following" class="form-control" 
+                                   value="{{ form_data.num_following|default:'' }}" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Num Posts</label>
+                            <input type="number" name="num_posts" class="form-control" 
+                                   value="{{ form_data.num_posts|default:'' }}" required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Profile Picture (1=Yes, 0=No)</label>
+                            <input type="number" name="profile_picture" class="form-control" min="0" max="1"
+                                   value="{{ form_data.profile_picture|default:'' }}">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Account Age (Days)</label>
+                            <input type="number" name="account_age_days" class="form-control" 
+                                   value="{{ form_data.account_age_days|default:'' }}">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Has URL (1=Yes, 0=No)</label>
+                            <input type="number" name="has_url" class="form-control" min="0" max="1"
+                                   value="{{ form_data.has_url|default:'' }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Avg Likes Per Post</label>
+                            <input type="number" step="0.01" name="avg_likes_per_post" class="form-control" 
+                                   value="{{ form_data.avg_likes_per_post|default:'' }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Avg Comments Per Post</label>
+                            <input type="number" step="0.01" name="avg_comments_per_post" class="form-control" 
+                                   value="{{ form_data.avg_comments_per_post|default:'' }}">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Suspicious Words in Bio</label>
+                            <input type="number" name="suspicious_words_in_bio" class="form-control" 
+                                   value="{{ form_data.suspicious_words_in_bio|default:'' }}">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Verified Account (1=Yes, 0=No)</label>
+                            <input type="number" name="verified_account" class="form-control" min="0" max="1"
+                                   value="{{ form_data.verified_account|default:'' }}">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Posting Frequency</label>
+                            <input type="number" step="0.01" name="posting_frequency" class="form-control" 
+                                   value="{{ form_data.posting_frequency|default:'' }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Engagement Rate</label>
+                            <input type="number" step="0.01" name="engagement_rate" class="form-control" 
+                                   value="{{ form_data.engagement_rate|default:'' }}">
+                        </div>
+
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" name="action" value="predict" 
+                                class="btn btn-primary px-5 py-2">
+                            Predict
+                        </button>
+                    </div>
+                </form>
+
+                {% if prediction is not None %}
+                <div class="mt-4 text-center">
+                    {% if prediction == 1 %}
+                        <h3 class="text-danger">🚨 Fake Account Detected!</h3>
+                    {% else %}
+                        <h3 class="text-success">✅ Genuine Account</h3>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock body %}

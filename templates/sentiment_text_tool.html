@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0 rounded-4 p-4">
+                <h3 class="text-center text-primary mb-3">Sentiment Analysis Tool</h3>
+                <p class="text-center text-muted">
+                    Enter any sentence or paragraph to analyze its sentiment.
+                </p>
+
+                <form method="POST">
+                    {% csrf_token %}
+                    <textarea name="text_input" class="form-control rounded-3" rows="5"
+                              placeholder="Type your sentence here...">{{ user_text }}</textarea>
+
+                    <div class="text-center mt-4">
+                        <button class="btn btn-success px-5 py-2 fw-bold">Analyze Sentiment</button>
+                    </div>
+                </form>
+
+                {% if result_message %}
+                <div class="mt-4">
+                    <div class="alert 
+                        {% if result == 'Positive' %}alert-success
+                        {% elif result == 'Negative' %}alert-danger
+                        {% else %}alert-info{% endif %} 
+                        shadow-sm">
+                        
+                        <h5 class="mb-3">{{ result_message|safe }}</h5>
+                        
+                        {% if probabilities %}
+                        <hr>
+                        <strong>Confidence Scores:</strong>
+                        <ul class="list-unstyled mt-2">
+                            {% for emotion, score in probabilities.items %}
+                                <li class="mb-1">
+                                    <strong>{{ emotion }}:</strong> 
+                                    {{ score|floatformat:3 }} 
+                                    ({{ score|floatformat:"0.0" }}%)
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock body %}

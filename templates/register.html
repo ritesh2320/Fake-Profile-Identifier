@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block body %}
+
+<div class="container-fluid d-flex align-items-center justify-content-center" style="min-height: 100vh; background: linear-gradient(rgba(24, 29, 56, 0.8), rgba(24, 29, 56, 0.8)), url('static/img/carousel-1.jpg') center/cover no-repeat;">
+    <div class="row w-100 justify-content-center">
+        <div class="col-lg-6 col-md-8 col-sm-10">
+            <div class="card border-0 shadow-lg p-4 rounded-4 bg-white">
+                <div class="text-center mb-4">
+                    <h3 class="text-primary text-uppercase animated fadeInDown">Fake Profile Detection</h3>
+                    <h5 class="text-dark mb-0 animated fadeInUp">Create Your Account</h5>
+                </div>
+
+                <form method="POST" action="register">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-secondary">First Name</label>
+                            <input type="text" name="fname" class="form-control form-control-lg border-0 border-bottom rounded-0 shadow-sm" placeholder="Enter first name" required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label text-secondary">Last Name</label>
+                            <input type="text" name="lname" class="form-control form-control-lg border-0 border-bottom rounded-0 shadow-sm" placeholder="Enter last name" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-secondary">Email</label>
+                        <input type="email" name="username" class="form-control form-control-lg border-0 border-bottom rounded-0 shadow-sm" placeholder="Enter email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-secondary">Password</label>
+                        <input type="password" name="password" class="form-control form-control-lg border-0 border-bottom rounded-0 shadow-sm" placeholder="Enter password" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-secondary">Confirm Password</label>
+                        <input type="password" name="cpassword" class="form-control form-control-lg border-0 border-bottom rounded-0 shadow-sm" placeholder="Confirm password" required>
+                    </div>
+
+                    <div class="d-grid mb-3">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-pill py-2">
+                            Register
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="mb-0 text-secondary">
+                            Already have an account? 
+                            <a href="login" class="text-primary text-decoration-none fw-semibold">Login here</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock body %}
